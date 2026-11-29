@@ -123,7 +123,7 @@ gap: 1rem;
 
 .NewsCardImg{
     object-fit: contain;
-    height: 15rem;
+    height: 13rem;
 }
 
 .NewsDescription{
@@ -140,7 +140,21 @@ gap: 1rem;
   display: grid;
   grid-template-columns: repeat(1,1fr);
   grid-template-rows: repeat(4,1fr);
+}
 
+.HokazonoNewsTitle{
+    color: white;
+    font-family: Cantarell;
+    
+}
+
+.HokazonoNewsImg{
+object-fit: contain;
+}
+
+.LatestPostH1{
+    color: white;
+    font-family: Permanent-Marker;
 }
 
 .PreviewContainer{
