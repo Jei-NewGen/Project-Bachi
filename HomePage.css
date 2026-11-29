@@ -108,6 +108,7 @@ html, body {
 display: grid;
 grid-template-columns: repeat(2,1fr);
 grid-template-rows: repeat(1,1fr);
+gap: 1rem;
 }
 
 .NewsCard{
@@ -115,11 +116,14 @@ grid-template-rows: repeat(1,1fr);
     grid-template-columns: repeat(1,1fr);
     grid-template-rows: repeat(3,1fr);
     text-align: center;
+    margin-top: 3rem;
+    border: 3px solid red;
 
 }
 
 .NewsCardImg{
     object-fit: contain;
+    height: 15rem;
 }
 
 .NewsDescription{
