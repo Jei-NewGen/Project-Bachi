@@ -1,52 +1,79 @@
+*{
+    box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+    
+}
+
+:root{
+    --color-1: #B8A2A0;
+    --color-2: #7A1800;
+}
+
 
 body{
-    background: linear-gradient(black);
+    background-color: black;
+    width: 100%;
+    height: 100%;
+}
+
+.foot-container{
+    background-color: #1A1A1A;
+    width: 100%;
+    height: 25rem;
+    text-align: center;
+}
+
+.Footer-Links{
+color: white;
+font-family: Impact;
+text-align: center;
 
 }
-h1{
-    color: red;
+
+.Logos{
+    height: 3rem;
+    width:  3rem;
+    margin: auto;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: auto;
-    padding: auto;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif ;
 }
-p{
-    color: purple;
+
+.Dont-Sue-me{
+    color: red; 
 }
 
 .navbar{
     border: 1px solid red;
     position: sticky;
+    top: 0;
     background-color: red;
     width: 100%;
-    padding: 5px;
     display: flex;
     justify-content: space-evenly;
-    font-size: 20px;
+    font-size: 0.6rem;
     font-family: impact;
 }
 
-body{
-    background: linear-gradient(#010203);
-    width: 100%;
-    height: 100%;
-
-}
-
-a{
+.navbar a{
+    padding-right: 1rem;
     text-decoration: none;
     color: black;
     font-style: oblique;
-    display: flex;
-    justify-content: space-evenly;
-    padding: 5px;
-    display: inline;
+    text-align: center;
+    white-space: nowrap;
+   
 }
 
-a:hover{
-    color: white;
-    transform: scale(1.3);
-    
+.desktop-only {
+  display: none;
 }
+
+html, body {
+  min-height: 100vh;
+  overflow-x: hidden; 
+  overflow-y: auto;
+  padding-bottom: 1rem;
+}
+
