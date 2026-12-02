@@ -74,6 +74,20 @@ html, body {
   min-height: 100vh;
   overflow-x: hidden; 
   overflow-y: auto;
-  padding-bottom: 1rem;
+  padding-bottom: 6rem;
 }
 
+.PBLogo{
+    height: 36px;
+    width: auto;
+}
+
+.Summary{
+    color: white;
+    font-family: Permanent-Marker;
+}
+
+.Headers{
+    color: white;
+    font-family: Permanent-Marker;
+}
