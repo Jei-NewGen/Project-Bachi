@@ -50,10 +50,9 @@ text-align: center;
     top: 0;
     background-color: red;
     width: 100%;
-    display: flex;
-    justify-content: space-evenly;
     font-size: 0.6rem;
     font-family: impact;
+    
 }
 
 .navbar a{
@@ -66,6 +65,8 @@ text-align: center;
    
 }
 
+
+
 .desktop-only {
   display: none;
 }
@@ -77,11 +78,6 @@ html, body {
   padding-bottom: 6rem;
 }
 
-.PBLogo{
-    height: 36px;
-    width: auto;
-}
-
 .Summary{
     color: white;
     font-family: Permanent-Marker;
@@ -91,3 +87,4 @@ html, body {
     color: white;
     font-family: Permanent-Marker;
 }
+

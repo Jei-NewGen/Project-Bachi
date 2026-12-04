@@ -1,0 +1,45 @@
+//where cards and rarities are stored
+const cardContainer = {
+    BSR:[
+         {id: "char_0001", name: "Seichi Samura(Tobimune)"}
+    ],
+    SR:[
+        {id: "char_001", name: "Chihiro Rokuhira",},
+        {id: "char_002", name: "Hakuri Sazanami"},
+        {id: "char_003", name: "Togo Shiba"},
+        {id: "char_004", name:"Genichi Sojo"}
+    ],
+    R:[
+        {id: "char_01", name: "Street Sorcerer"},
+        {id: "char_02", name: "Kamunabi Agent"},
+        {id: "char_03", name: "Nameless Bum"}
+    ]
+
+};
+
+//pull function for gacha 
+function spinThatWheel(){
+    const spin = Math.random()*100;
+    const resultOfSpin = "";
+
+    //drop rates for cards
+    if(spin < 10){
+        resultOfSpin = "BSR";
+    }
+    else if(spin < 30){
+        resultOfSpin = "SR";
+    }
+    else{
+        resultOfSpin = "R";
+    }
+
+     //gets the cards of the rarity that was picked    
+    const bucket = cardContainer[resultOfSpin];
+
+    //picks a card from those of that rarity    
+    const randomCard = Math.floor(Math.random * bucket.length);
+
+    //returns winning card
+    const selectedCard = bucket[randomCard];
+    return selectedCard;
+}
