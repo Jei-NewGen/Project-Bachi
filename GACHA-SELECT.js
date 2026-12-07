@@ -48,5 +48,5 @@ const summonButton = getElementById("SummoningButton");
 const showResult = getElementById("CardResult");
 
 summonButton.addEventListener('click', function(){
-    showResult.innerHTML = `<div class="card`
+    showResult.innerHTML = `<div class='card-${selectedCard.rarity}'><img src="${selectedCard.image}" alt="${selectedCard.name}"></div>`
 })
