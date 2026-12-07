@@ -4,10 +4,10 @@ const cardContainer = {
          {id: "char_0001", name: "Seichi Samura(Tobimune)"}
     ],
     SR:[
-        {id: "char_001", name: "Chihiro Rokuhira",},
-        {id: "char_002", name: "Hakuri Sazanami"},
-        {id: "char_003", name: "Togo Shiba"},
-        {id: "char_004", name:"Genichi Sojo"}
+        {id: "char_001", name: "Chihiro Rokuhira", img: "assets/Chihiro-001.jpg"},
+        {id: "char_002", name: "Hakuri Sazanami", img: "assets/Hakuri-001V2.jpg"},
+        {id: "char_003", name: "Togo Shiba", img: "assets/Shiba-001.png"},
+        {id: "char_004", name:"Genichi Sojo", img: "assets/Sojo-001.jpg"}
     ],
     R:[
         {id: "char_01", name: "Street Sorcerer"},
