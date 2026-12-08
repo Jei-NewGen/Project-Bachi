@@ -1,3 +1,6 @@
+let totalPoints = Number(localStorage.getItem("playerPoints")) || 0;
+const pointsDisplay = document.getElementById("points-balance");
+pointsDisplay.textContent = "Points: " + totalPoints;
 //where cards and rarities are stored
 const cardContainer = {
     BSR:[
@@ -10,9 +13,8 @@ const cardContainer = {
         {id: "char_004", name:"Genichi Sojo", img: "assets/Sojo-001.jpg"}
     ],
     R:[
-        {id: "char_01", name: "Street Sorcerer"},
-        {id: "char_02", name: "Kamunabi Agent"},
-        {id: "char_03", name: "Nameless Bum"}
+        {id: "char_01", name: "Street Sorcerer", img: "assets/StreetSorcerer-001.png"}, 
+        {id: "char_02", name: "Kamunabi Agent" , img: "assets/KamunabiAgent001.png"},
     ]
 
 };

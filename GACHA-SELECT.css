@@ -160,3 +160,18 @@ html, body {
     font-family: Cantarell;
     text-align: center;
 }
+
+.Summoner-Container{
+   text-align: center;
+   padding-top: 3rem;
+}
+
+#points-balance{
+    position: fixed;
+    color: white;
+    border: 1px solid red;
+    border-radius: 2rem;
+    font-family: "Cantarell", sans-serif;
+    font-weight: bold;
+    z-index: 1000;
+}
