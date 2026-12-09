@@ -1,20 +1,20 @@
-let totalPoints = Number(localStorage.getItem("playerPoints")) || 0;
+let totalPoints = Number(localStorage.getItem("playerPoints")) || 1000;
 const pointsDisplay = document.getElementById("points-balance");
 pointsDisplay.textContent = "Points: " + totalPoints;
 //where cards and rarities are stored
 const cardContainer = {
     BSR:[
-         {id: "char_0001", name: "Seichi Samura(Tobimune)"}
+         {id: "char_0001", name: "Seichi Samura(Tobimune)", img: "assets/", rarity: "BSR"}
     ],
     SR:[
-        {id: "char_001", name: "Chihiro Rokuhira", img: "assets/Chihiro-001.jpg"},
-        {id: "char_002", name: "Hakuri Sazanami", img: "assets/Hakuri-001V2.jpg"},
-        {id: "char_003", name: "Togo Shiba", img: "assets/Shiba-001.png"},
-        {id: "char_004", name:"Genichi Sojo", img: "assets/Sojo-001.jpg"}
+        {id: "char_001", name: "Chihiro Rokuhira", img: "assets/Chihiro-001.jpg", rarity: "SR"},
+        {id: "char_002", name: "Hakuri Sazanami", img: "assets/Hakuri-001V2.jpg", rarity: "SR"},
+        {id: "char_003", name: "Togo Shiba", img: "assets/Shiba-001.png", rarity: "SR"},
+        {id: "char_004", name:"Genichi Sojo", img: "assets/Sojo-001.jpg", rarity: "SR"}
     ],
     R:[
-        {id: "char_01", name: "Street Sorcerer", img: "assets/StreetSorcerer-001.png"}, 
-        {id: "char_02", name: "Kamunabi Agent" , img: "assets/KamunabiAgent001.png"},
+        {id: "char_01", name: "Street Sorcerer", img: "assets/StreetSorcerer-001.png", rarity: "R"}, 
+        {id: "char_02", name: "Kamunabi Agent" , img: "assets/KamunabiAgent001.png", rarity: "R"},
     ]
 
 };
@@ -22,7 +22,7 @@ const cardContainer = {
 //pull function for gacha 
 function spinThatWheel(){
     const spin = Math.random()*100;
-    const resultOfSpin = "";
+    let resultOfSpin = "";
 
     //drop rates for cards
     if(spin < 10){
@@ -39,16 +39,33 @@ function spinThatWheel(){
     const bucket = cardContainer[resultOfSpin];
 
     //picks a card from those of that rarity    
-    const randomCard = Math.floor(Math.random * bucket.length);
+    const randomCard = Math.floor(Math.random() * bucket.length);
 
     //returns winning card
     const selectedCard = bucket[randomCard];
     return selectedCard;
 }
 
-const summonButton = getElementById("SummoningButton");
-const showResult = getElementById("CardResult");
+const summonButton = document.getElementById("SummoningButton");
+const showResult = document.getElementById("CardResult");
+
+const GachaCost = 20; 
 
 summonButton.addEventListener('click', function(){
-    showResult.innerHTML = `<div class='card-${selectedCard.rarity}'><img src="${selectedCard.image}" alt="${selectedCard.name}"></div>`
-})
+   
+    if (totalPoints < GachaCost) {
+        alert("Not enough points!");
+        return;
+    }
+    totalPoints -= GachaCost;
+    localStorage.setItem("playerPoints", totalPoints);
+    pointsDisplay.textContent = "Points: " + totalPoints;
+
+    const selectedCard = spinThatWheel();
+     showResult.innerHTML = `
+        <div class="gacha-card rarity-${selectedCard.rarity}">
+            <img src="${selectedCard.img}" alt="${selectedCard.name}">
+            <h3>${selectedCard.name}</h3>
+        </div>
+    `;
+});
