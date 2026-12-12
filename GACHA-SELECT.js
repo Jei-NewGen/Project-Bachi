@@ -52,7 +52,7 @@ const showResult = document.getElementById("CardResult");
 const GachaCost = 20; 
 
 summonButton.addEventListener('click', function(){
-   
+   // checks if players have enough points to summon
     if (totalPoints < GachaCost) {
         alert("Not enough points!");
         return;
@@ -61,7 +61,14 @@ summonButton.addEventListener('click', function(){
     localStorage.setItem("playerPoints", totalPoints);
     pointsDisplay.textContent = "Points: " + totalPoints;
 
-    const selectedCard = spinThatWheel();
+     const selectedCard = spinThatWheel();
+
+    //saves card pulled
+const cardKey = "count-" + selectedCard.id;
+  let currentCount = Number(localStorage.getItem(cardKey)) || 0;
+  currentCount += 1;
+  localStorage.setItem(cardKey, currentCount);
+
      showResult.innerHTML = `
         <div class="gacha-card rarity-${selectedCard.rarity}">
             <img src="${selectedCard.img}" alt="${selectedCard.name}">
