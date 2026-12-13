@@ -51,6 +51,25 @@ const showResult = document.getElementById("CardResult");
 
 const GachaCost = 20; 
 
+//summons card with summon animation and button click
+function revealCard(selectedCard, currentCount) {
+   showResult.innerHTML = `
+    <div class="gacha-card rarity-${selectedCard.rarity}">
+      <img src="${selectedCard.img}" alt="${selectedCard.name}">
+    </div>
+    <p style="color: white;">${selectedCard.name} (Owned: ${currentCount})</p>
+  `;
+}
+
+const summonOverlay = document.getElementById("SummonOverlay");
+
+function closeOverlay() {
+  if (!summonOverlay) return;
+  summonOverlay.innerHTML = "";
+  summonOverlay.classList.add("hidden");
+  summonButton.disabled = false;
+}
+
 summonButton.addEventListener('click', function(){
    // checks if players have enough points to summon
     if (totalPoints < GachaCost) {
@@ -69,10 +88,27 @@ const cardKey = "count-" + selectedCard.id;
   currentCount += 1;
   localStorage.setItem(cardKey, currentCount);
 
-     showResult.innerHTML = `
-        <div class="gacha-card rarity-${selectedCard.rarity}">
-            <img src="${selectedCard.img}" alt="${selectedCard.name}">
-            <h3>${selectedCard.name}</h3>
-        </div>
-    `;
+  const videoFile = "assets/BachiGacha-SummonAnimation.mp4";//file for summon animation (edited by me btw)
+
+  //hides summon button and shows summon animation
+  summonButton.disabled = true;
+  summonOverlay.classList.remove("hidden");
+  summonOverlay.innerHTML = `
+    <video id="SummonVideo" src="${videoFile}" autoplay playsinline class="overlay-video"></video>
+    <button id="SkipButton" type="button" class="Skip-Button">SKIP</button>
+  `;
+  
+  const summonVideo = document.getElementById("SummonVideo");
+  const skipVideo = document.getElementById("SkipButton");
+
+  //handles end of the summon video
+  function finishSummon() {
+    summonVideo.pause();
+    closeOverlay();
+    revealCard(selectedCard, currentCount);
+  }
+
+  summonVideo.addEventListener("ended", finishSummon);
+  skipVideo.addEventListener("click", finishSummon);
+
 });

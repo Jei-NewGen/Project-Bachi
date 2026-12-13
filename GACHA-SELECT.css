@@ -186,20 +186,20 @@ html, body {
 }
 
 /* giving colors and animation to the card when pulled, learning this was hard T-T */
-.gacha-card{
-    --glow-core: #f8fafc;
-    --glow-mid: #cbd5e1;
-    --glow-outer: rgba(148, 163, 184, 0.6);
-    --border-color: #94a3b8;
-    --glow-spread: 0.5rem;
-    overflow: hidden;
-    border: 2px solid var(--border-color);
-    border-radius: 0.7rem;
-    height: 30rem;
-    width: 100%;
-    opacity: 0;
-    animation: Reveal 0.95s cubic-bezier(0.22,1,0.36,1) forwards, FloatGlow 3.6s ease-in-out 0.95s infinite;;
-
+.gacha-card {
+  position: relative;
+  --glow-core: #f8fafc;
+  --glow-mid: #cbd5e1;
+  --glow-outer: rgba(148, 163, 184, 0.6);
+  --border-color: #94a3b8;
+  --glow-spread: 0.5rem;
+  overflow: hidden;
+  border: 2px solid var(--border-color);
+  border-radius: 0.7rem;
+  height: 30rem;
+  width: 100%;
+  opacity: 0;
+  animation: Reveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards, FloatGlow 3.6s ease-in-out 0.95s infinite;
 }
 
 .gacha-card::after {
@@ -240,6 +240,43 @@ html, body {
   --border-color: #fbbf24;
   --glow-spread: 0.9rem;
 }
+
+.overlay-video{
+    object-fit: cover;
+    height: 14rem;
+}
+
+.Skip-Button {
+  display: inline-block;
+  padding: 16px 34px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.2;
+  color: #ffffff;
+  background-color: #ff0022;
+  background-image: linear-gradient(173deg, #ff0022, #ffffff);
+  border: 0;
+  border-radius: 9999px;
+  box-shadow: 0px 0px 22px rgba(124, 58, 237, 0.6);
+  text-align: center;
+  text-decoration: none;
+  white-space: pre;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.Skip-Button:hover {
+  background-color: #e0001e;
+  background-image: linear-gradient(173deg, #e0001e, #e0e0e0);
+}
+
+.Skip-Button:focus-visible {
+  outline: 3px solid #ff0022;
+  outline-offset: 3px;
+}
+
 /* when card is pulled, makes a smash like animation */
 @keyframes Reveal {
   0% {
