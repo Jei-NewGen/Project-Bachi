@@ -4,7 +4,9 @@ pointsDisplay.textContent = "Points: " + totalPoints;
 //where cards and rarities are stored
 const cardContainer = {
     BSR:[
-         {id: "char_0001", name: "Seichi Samura(Tobimune)", img: "assets/", rarity: "BSR"}
+         {id: "char_0001", name: "Seichi Samura(Tobimune)", img: "assets/Black Flames Samura Png.png", rarity: "BSR", background: "assets/Samura-Background-Asset.webp",
+    character: "assets/Black Flames Samura Png.png",
+    visualEffects: "assets/Feathers-falling-effect.jpg",}
     ],
     SR:[
         {id: "char_001", name: "Chihiro Rokuhira", img: "assets/Chihiro-001.jpg", rarity: "SR"},
@@ -53,6 +55,14 @@ const GachaCost = 20;
 
 //summons card with summon animation and button click
 function revealCard(selectedCard, currentCount) {
+
+    //making something similar to an Ultra from Dragon Ball Legends so added this
+  if (selectedCard.rarity === "BSR") {
+    cardInnerHtml = `
+      <video src="${selectedCard.video}" autoplay loop muted playsinline class="bsr-video"></video>
+      <div class="bsr-foil"></div>
+    `;
+  }
    showResult.innerHTML = `
     <div class="gacha-card rarity-${selectedCard.rarity}">
       <img src="${selectedCard.img}" alt="${selectedCard.name}">

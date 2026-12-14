@@ -277,6 +277,7 @@ html, body {
   outline-offset: 3px;
 }
 
+
 /* when card is pulled, makes a smash like animation */
 @keyframes Reveal {
   0% {
