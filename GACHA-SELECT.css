@@ -277,6 +277,11 @@ html, body {
   outline-offset: 3px;
 }
 
+.bsr-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 /* when card is pulled, makes a smash like animation */
 @keyframes Reveal {
