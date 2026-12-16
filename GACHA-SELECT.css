@@ -335,3 +335,16 @@ html, body {
       0 0 10px var(--glow-core);
   }
 }
+
+@media (min-width: 768px){
+  .CardForPreview{
+    height: 20rem;
+  }
+  .overlay-video{
+    margin: auto;
+    height: 25rem;
+  }
+  .gacha-card{
+    height: 55rem;
+  }
+}
