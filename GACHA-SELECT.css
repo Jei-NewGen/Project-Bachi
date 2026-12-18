@@ -50,7 +50,7 @@ text-align: center;
     top: 0;
     background-color: red;
     width: 100%;
-    font-size: 0.6rem;
+    font-size: 1.5rem;
     font-family: impact;
     display: grid;
     grid-template-rows: 1fr;
@@ -346,5 +346,26 @@ html, body {
   }
   .gacha-card{
     height: 55rem;
+  }
+}
+
+@media (min-width: 1024px){
+  .CardForPreview{
+    height: 40rem;
+  }
+
+  .overlay-video{
+    height: 50rem;
+  }
+  
+  .gacha-card{
+    height: 50rem;
+    width: 30rem;
+    margin: auto;
+  }
+
+  .bsr-video{
+    height: 40rem;
+    width: 50rem;
   }
 }
