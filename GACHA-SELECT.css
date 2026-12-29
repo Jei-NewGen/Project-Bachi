@@ -283,6 +283,28 @@ html, body {
   object-fit: cover;
 }
 
+#Account-Level{
+    position: fixed;
+    color: white;
+    border: 1px solid red;
+    border-radius: 2rem;
+    font-family: "Cantarell", sans-serif;
+    font-weight: bold;
+    z-index: 1000;
+    top: 5rem;
+}
+
+#Account-XP{
+    position: fixed;
+    color: white;
+    border: 1px solid red;
+    border-radius: 2rem;
+    font-family: "Cantarell", sans-serif;
+    font-weight: bold;
+    z-index: 1000;
+    top: 7rem;
+}
+
 /* when card is pulled, makes a smash like animation */
 @keyframes Reveal {
   0% {

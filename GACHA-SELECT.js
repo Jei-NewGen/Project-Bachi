@@ -1,6 +1,26 @@
+//displays player level, xp, and current points
 let totalPoints = Number(localStorage.getItem("playerPoints")) || 1000;
 const pointsDisplay = document.getElementById("points-balance");
 pointsDisplay.textContent = "Points: " + totalPoints;
+
+let playerLevel = Number(localStorage.getItem("playerLevel")) || 1;
+let playerExp = Number(localStorage.getItem("playerExp")) || 0;
+const levelDisplay = document.getElementById("Account-Level");
+const expDisplay = document.getElementById("Account-XP");
+
+function accountStatusUpdate(){
+  if(pointsDisplay){
+    pointsDisplay.textContent = "Points: " + totalPoints;
+  }
+  if(levelDisplay){
+    levelDisplay.textContent = "Level: " + playerLevel;
+  }
+  if(expDisplay){
+    const xpToNextLevel = playerLevel * 100;
+    expDisplay.textContent = "Xp: " + playerExp + "/" + xpToNextLevel;
+  }
+}
+accountStatusUpdate();
 //where cards and rarities are stored
 const cardContainer = {
     BSR:[
@@ -78,6 +98,42 @@ function closeOverlay() {
   summonButton.disabled = false;
 }
 
+function expPerCard(rarity){
+  switch(rarity){
+    case "BSR":
+      return 100;
+      case "SR":
+        return 30;
+        case "R":
+          return 10;
+          default:
+            return 5;
+  }
+}
+
+function lvlUpStatus(){
+  const xpGained = expPerCard(rarity);
+  playerExp += xpGained;
+
+  let bonus = 0;
+
+  while(playerExp >= playerLevel * 100){
+    playerExp -= playerLevel * 100;
+    playerLevel += 1;
+
+    const lvlReward = 30;
+    bonus += lvlReward;
+    totalPoints += lvlReward;
+  }
+
+  localStorage.setItem("playerLevel", playerLevel);
+  localStorage.setItem("playerExp", playerExp);
+  localStorage.setItem("playerPoints", totalPoints);
+  updateAccountStatus();
+
+  return {xpGained, bonus};
+}
+
 summonButton.addEventListener('click', function(){
    // checks if players have enough points to summon
     if (totalPoints < GachaCost) {
@@ -86,8 +142,7 @@ summonButton.addEventListener('click', function(){
     }
     totalPoints -= GachaCost;
     localStorage.setItem("playerPoints", totalPoints);
-    pointsDisplay.textContent = "Points: " + totalPoints;
-
+    accountStatusUpdate();  
      const selectedCard = spinThatWheel();
 
     //saves card pulled
