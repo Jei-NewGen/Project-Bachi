@@ -111,7 +111,7 @@ function expPerCard(rarity){
   }
 }
 
-function lvlUpStatus(){
+function lvlUpStatus(rarity){
   const xpGained = expPerCard(rarity);
   playerExp += xpGained;
 
@@ -129,7 +129,7 @@ function lvlUpStatus(){
   localStorage.setItem("playerLevel", playerLevel);
   localStorage.setItem("playerExp", playerExp);
   localStorage.setItem("playerPoints", totalPoints);
-  updateAccountStatus();
+  accountStatusUpdate();
 
   return {xpGained, bonus};
 }
@@ -142,7 +142,6 @@ summonButton.addEventListener('click', function(){
     }
     totalPoints -= GachaCost;
     localStorage.setItem("playerPoints", totalPoints);
-    accountStatusUpdate();  
      const selectedCard = spinThatWheel();
 
     //saves card pulled
@@ -150,6 +149,8 @@ const cardKey = "count-" + selectedCard.id;
   let currentCount = Number(localStorage.getItem(cardKey)) || 0;
   currentCount += 1;
   localStorage.setItem(cardKey, currentCount);
+
+  const progression = lvlUpStatus(selectedCard.rarity);
 
   const videoFile = "assets/BachiGacha-SummonAnimation.mp4";//file for summon animation (edited by me btw)
 
