@@ -67,9 +67,11 @@ function spinThatWheel(){
 }
 
 const summonButton = document.getElementById("SummoningButton");
+const multiSummonButton = document.getElementById("MultiSummon");
 const showResult = document.getElementById("CardResult");
 
-const GachaCost = 20; 
+const GachaCost = 20; //cost of a single summon
+const GachaMultiSummon = 200; //cost of a multi summon
 
 //summons card with summon animation and button click
 function revealCard(selectedCard, currentCount) {

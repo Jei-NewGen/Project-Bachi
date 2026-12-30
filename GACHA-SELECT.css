@@ -95,7 +95,7 @@ html, body {
     font-family: Permanent-Marker;
 }
 
-#SummoningButton{
+#SummoningButton,#MultiSummon{
   display: inline-block;
   padding: 0.3rem 1rem;
   font-family: "Permanent Marker", Arial, sans-serif;
@@ -118,12 +118,12 @@ html, body {
   margin-bottom: 2rem;
 }
 
-#SummoningButton:hover {
+#SummoningButton:hover, #MultiSummon:hover {
   background-color: #e0e0e0;
   background-image: linear-gradient(187deg, #e0e0e0, #ce112a);
 }
 
-#SummoningButton:focus-visible {
+#SummoningButton:focus-visible, #MultiSummon:focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 3px;
 }
@@ -372,8 +372,16 @@ html, body {
 }
 
 @media (min-width: 1024px){
+  .CardPreviews{
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: repeat(1,1fr);
+    margin-left: 5.5rem;
+  }
+  
+  
   .CardForPreview{
-    height: 40rem;
+    height: 25rem;
+    width: 20rem;
   }
 
   .overlay-video{
