@@ -71,7 +71,37 @@ const multiSummonButton = document.getElementById("MultiSummon");
 const showResult = document.getElementById("CardResult");
 
 const GachaCost = 20; //cost of a single summon
-const GachaMultiSummon = 200; //cost of a multi summon
+const gachaMultiSummon = 200; //cost of a multi summon
+
+// a function and system to do a multi summon of 10
+function multiCards(pulledCards){
+  if(!showResult) return;
+  
+  let cardsHtml = "";
+  for(let i = 0; i < pulledCards.length; i++){
+    const box = pulledCards[i];
+    const card = box.card;
+
+   let innerContent = `<img src="${card.img}" alt="${card.name}">`;
+    if (card.rarity === "BSR") {
+      innerContent = `
+        <video src="${card.video}" autoplay loop muted playsinline class="bsr-video"></video>
+        <div class="bsr-foil"></div>
+      `;
+    }
+
+    cardsHtml += `
+      <div class="multi-card-slot">
+        <div class="gacha-card rarity-${card.rarity} multi-gacha-card">
+          ${innerContent}
+        </div>
+        <p style="color: white;">${card.name} (Owned: ${box.count})</p>
+      </div>
+    `;
+  }
+  showResult.innerHTML = cardsHtml;
+} 
+
 
 //summons card with summon animation and button click
 function revealCard(selectedCard, currentCount) {
@@ -178,3 +208,69 @@ const cardKey = "count-" + selectedCard.id;
   skipVideo.addEventListener("click", finishSummon);
 
 });
+
+function finishOverlayOnly() {
+  const summonVideo = document.getElementById("SummonVideo");
+  if (summonVideo) {
+    summonVideo.pause();
+  }
+  closeOverlay();
+  if (multiSummonButton) {
+    multiSummonButton.disabled = false;
+  }
+}
+
+multiSummonButton.addEventListener("click", function () {
+  if (totalPoints < gachaMultiSummon) {
+    alert("Not enough points for a 10x summon!");
+    return;
+  }
+
+  // Deduct 200 points once for the full 10-pull
+  totalPoints -= gachaMultiSummon;
+  localStorage.setItem("playerPoints", totalPoints);
+  accountStatusUpdate();
+
+  const pulledCards = [];
+  let totalXpGained = 0;
+
+  for (let i = 0; i < 10; i++) {
+    const selectedCard = spinThatWheel();
+
+    const cardKey = "count-" + selectedCard.id;
+    let currentCount = Number(localStorage.getItem(cardKey)) || 0;
+    currentCount += 1;
+    localStorage.setItem(cardKey, currentCount);
+
+    const progression = lvlUpStatus(selectedCard.rarity);
+    totalXpGained += progression.xpGained;
+
+    pulledCards.push({
+      card: selectedCard,
+      count: currentCount,
+      xpGained: progression.xpGained
+    });
+  }
+
+  const videoFile = "assets/BachiGacha-SummonAnimation.mp4";
+
+  summonButton.disabled = true;
+  multiSummonButton.disabled = true;
+  summonOverlay.classList.remove("hidden");
+  summonOverlay.innerHTML = `
+    <video id="SummonVideo" src="${videoFile}" autoplay playsinline class="overlay-video"></video>
+    <button id="SkipButton" type="button" class="Skip-Button">SKIP</button>
+  `;
+
+  const summonVideo = document.getElementById("SummonVideo");
+  const skipVideo = document.getElementById("SkipButton");
+
+  function finishMultiSummon() {
+    finishOverlayOnly();
+    multiCards(pulledCards);
+  }
+
+  summonVideo.addEventListener("ended", finishMultiSummon);
+  skipVideo.addEventListener("click", finishMultiSummon);
+});
+    
